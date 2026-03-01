@@ -3,11 +3,17 @@ import 'package:flutter_application_32/features/auth/domain/entities/app_user.da
 import 'package:flutter_application_32/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application_32/features/auth/presentation/screens/auth_screen.dart';
 import 'package:flutter_application_32/features/home/presentation/screens/home_screen.dart';
+import 'package:flutter_application_32/features/notes/domain/repositories/notes_repository.dart';
 
 class AuthGate extends StatelessWidget {
-  const AuthGate({required this.authRepository, super.key});
+  const AuthGate({
+    required this.authRepository,
+    required this.notesRepository,
+    super.key,
+  });
 
   final AuthRepository authRepository;
+  final NotesRepository notesRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +27,10 @@ class AuthGate extends StatelessWidget {
         }
 
         if (snapshot.hasData) {
-          return HomeScreen(authRepository: authRepository);
+          return HomeScreen(
+            authRepository: authRepository,
+            notesRepository: notesRepository,
+          );
         }
 
         return AuthScreen(authRepository: authRepository);
