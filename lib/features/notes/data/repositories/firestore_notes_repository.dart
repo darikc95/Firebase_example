@@ -149,11 +149,11 @@ class FirestoreNotesRepository implements NotesRepository {
   }) {
     final titleTokens = title
         .toLowerCase()
-        .split(RegExp(r'\\s+'))
+        .split(RegExp(r'\s+'))
         .where((part) => part.isNotEmpty);
     final descriptionTokens = description
         .toLowerCase()
-        .split(RegExp(r'\\s+'))
+        .split(RegExp(r'\s+'))
         .where((part) => part.isNotEmpty)
         .take(10);
 
